@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!--
+        Fragment: header.html
+        Sử dụng: th:replace="~{fragment/header :: header(pageTitle='Tiêu đề trang')}"
+        Tham số: pageTitle — tiêu đề được hiển thị ở header bar
+    -->
+    <th:block th:fragment="head-meta(pageTitle)">
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title th:text="${pageTitle} + ' | BookStore'">BookStore</title>
+        <link rel="stylesheet" th:href="@{/resources/css/style.css}"/>
+    </th:block>
+</head>
+<body>
+
+<header class="site-header" th:fragment="header(pageTitle)">
+    <div class="header-inner">
+        <a href="/books" class="header-brand">
+            <div class="brand-icon">📚</div>
+            <span>BookStore</span>
+        </a>
+        <span class="header-title" th:text="${pageTitle}">Trang chủ</span>
+        <nav class="header-nav">
+            <a th:href="@{/books}" th:classappend="${pageTitle == 'Danh Sách Sách'} ? 'active'">Danh Sách</a>
+        </nav>
+    </div>
+</header>
+
+</body>
+</html>

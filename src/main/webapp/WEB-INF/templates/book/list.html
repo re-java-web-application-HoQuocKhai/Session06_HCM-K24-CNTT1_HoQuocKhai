@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragment/header :: head-meta(pageTitle=${pageTitle})}"></th:block>
+</head>
+<body>
+
+<!-- ── Header Fragment (truyền tham số pageTitle) ── -->
+<div th:replace="~{fragment/header :: header(pageTitle=${pageTitle})}"></div>
+
+<!-- ── Nội dung chính ── -->
+<main class="main-content">
+
+    <div class="page-heading">
+        <h1>📚 Danh Sách Sách</h1>
+        <p class="subtitle">Tổng hợp toàn bộ đầu sách trong hệ thống</p>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar" th:if="${books != null and !books.isEmpty()}">
+        <span class="stat-chip">
+            📖 Tổng số: <strong class="stat-num" th:text="${books.size()}">0</strong> cuốn
+        </span>
+        <span class="stat-chip">
+            ⭐ Sách giá cao (≥ 300.000 ₫): <strong class="stat-num"
+                th:text="${premiumCount}">0</strong> cuốn
+        </span>
+    </div>
+
+    <!-- Table card -->
+    <div class="card">
+        <div class="table-wrapper">
+
+            <!-- Empty state -->
+            <div class="empty-state" th:if="${books == null or books.isEmpty()}">
+                <div class="empty-icon">📭</div>
+                <p>Chưa có sách nào trong hệ thống.</p>
+            </div>
+
+            <!-- Book table -->
+            <table class="book-table" th:if="${books != null and !books.isEmpty()}">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên Sách</th>
+                        <th>Tác Giả</th>
+                        <th>Giá Bán</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--
+                        Highlight logic: sách có giá >= 300.000 ₫
+                        → thêm class "row-highlight" vào <tr>
+                    -->
+                    <tr th:each="book : ${books}"
+                        th:classappend="${book.price >= 300000} ? 'row-highlight'">
+
+                        <td><span class="badge-id" th:text="'#' + ${book.id}">ID</span></td>
+
+                        <td>
+                            <div class="book-name" th:text="${book.name}">Tên sách</div>
+                            <!-- Badge premium cho sách giá cao -->
+                            <span class="badge-premium"
+                                  th:if="${book.price >= 300000}">⭐ Premium</span>
+                        </td>
+
+                        <td><span class="book-author" th:text="${book.author}">Tác giả</span></td>
+
+                        <td>
+                            <span class="price-normal"
+                                  th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                                0 ₫
+                            </span>
+                        </td>
+
+                        <td>
+                            <a class="btn-detail"
+                               th:href="@{/books/{id}(id=${book.id})}">
+                                Xem chi tiết →
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- ── Footer Fragment ── -->
+<div th:replace="~{fragment/footer :: footer}"></div>
+
+</body>
+</html>

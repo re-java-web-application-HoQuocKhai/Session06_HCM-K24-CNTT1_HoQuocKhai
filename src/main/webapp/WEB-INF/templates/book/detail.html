@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragment/header :: head-meta(pageTitle=${pageTitle})}"></th:block>
+</head>
+<body>
+
+<!-- ── Header Fragment (truyền tham số pageTitle riêng cho trang chi tiết) ── -->
+<div th:replace="~{fragment/header :: header(pageTitle=${pageTitle})}"></div>
+
+<!-- ── Nội dung chính ── -->
+<main class="main-content">
+
+    <div class="page-heading">
+        <h1>🔍 Chi Tiết Sách</h1>
+        <p class="subtitle" th:text="'Xem thông tin đầy đủ của: ' + ${book.name}">Thông tin sách</p>
+    </div>
+
+    <!-- Detail card -->
+    <div class="card detail-card">
+
+        <!-- Cover art -->
+        <div class="detail-cover">📖</div>
+
+        <div class="detail-body">
+
+            <!-- Book title — highlight nếu giá >= 300.000 -->
+            <h2 th:text="${book.name}"
+                th:classappend="${book.price >= 300000} ? 'highlight-title'">
+                Tên sách
+            </h2>
+
+            <!-- Premium badge cho sách giá cao -->
+            <span class="badge-premium"
+                  th:if="${book.price >= 300000}"
+                  style="margin-top: 6px; display: inline-flex;">
+                ⭐ Sách Premium — Giá cao
+            </span>
+
+            <!-- Metadata grid -->
+            <div class="detail-meta">
+
+                <div class="meta-item">
+                    <span class="meta-icon">🆔</span>
+                    <div>
+                        <div class="meta-label">Mã Sách</div>
+                        <div class="meta-value" th:text="'#' + ${book.id}">#1</div>
+                    </div>
+                </div>
+
+                <div class="meta-item">
+                    <span class="meta-icon">✍️</span>
+                    <div>
+                        <div class="meta-label">Tác Giả</div>
+                        <div class="meta-value" th:text="${book.author}">Tác giả</div>
+                    </div>
+                </div>
+
+                <!--
+                    Highlight logic: field giá sẽ có style đặc biệt
+                    nếu giá >= 300.000 ₫
+                -->
+                <div class="meta-item"
+                     th:classappend="${book.price >= 300000} ? 'highlight-field'">
+                    <span class="meta-icon">💰</span>
+                    <div>
+                        <div class="meta-label">Giá Bán</div>
+                        <div class="meta-value"
+                             th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' ₫'">
+                            0 ₫
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Actions -->
+            <div style="margin-top: 2rem; display: flex; gap: 12px;">
+                <a class="btn btn-back" th:href="@{/books}">← Quay lại danh sách</a>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<!-- ── Footer Fragment ── -->
+<div th:replace="~{fragment/footer :: footer}"></div>
+
+</body>
+</html>
